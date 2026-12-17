@@ -8,8 +8,8 @@ const FeatureList = [
   {
     title: 'FrontEnd',
     Svg: 'brush',
-    bgColor:'bg-blue-50 ',
-    color:'text-secondary',
+    bgColor: 'bg-blue-50 ',
+    color: 'text-secondary',
     description: (
       <>
         Librerías de UI, Design System 'Patria' y guías de experiencia de usuario institucional.
@@ -18,9 +18,9 @@ const FeatureList = [
   },
   {
     title: 'BackEnd',
-    Svg:'code',
-    bgColor:'bg-red-50',
-    color:'text-primary',
+    Svg: 'code',
+    bgColor: 'bg-red-50',
+    color: 'text-primary',
     description: (
       <>
         Arquitecturas de microservicios, estándares de seguridad y protocolos de comunicación.
@@ -30,19 +30,19 @@ const FeatureList = [
   {
     title: 'basedatos',
     Svg: 'storage',
-     bgColor:'bg-slate-50',
-    color:'text-slate-700',
+    bgColor: 'bg-slate-50',
+    color: 'text-slate-700',
     description: (
       <>
-       Esquemas de datos fiscales, normalización y políticas de gobernanza de información.
+        Esquemas de datos fiscales, normalización y políticas de gobernanza de información.
       </>
     ),
   },
-    {
+  {
     title: 'Infraestructura',
     Svg: 'cloud',
-    bgColor:'bg-emerald-50',
-    color:'!text-emerald-700',
+    bgColor: 'bg-emerald-50',
+    color: '!text-emerald-700',
     description: (
       <>
         Despliegue en nube gubernamental, Kubernetes, CI/CD y monitoreo de sistemas.
@@ -127,32 +127,35 @@ function Feature({ Svg, title, description, color, bgColor }) {
 export default function HomepageFeatures() {
   return (
     <>
-    <section className={clsx('',styles.bgbackgroundlight)}>
-      <div className='py-20 container mx-auto px-6'>
-      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4 w-full">
-        <div>
-        <h2 class="text-3xl font-bold text-secondary dark:text-white mb-2">Explora por Categorías</h2>
-        <p class="text-slate-500 dark:text-slate-400">Todo lo que necesitas para integrar y desplegar tus soluciones.</p>
+      <section className={clsx('', styles.bgbackgroundlight)}>
+        <div className='py-20 container mx-auto px-6'>
+          <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4 w-full">
+            <div>
+              <h2 class="text-3xl font-bold text-secondary dark:text-white mb-2">Explora por Categorías</h2>
+              <p class="text-slate-500 dark:text-slate-400">Todo lo que necesitas para integrar y desplegar tus soluciones.</p>
+            </div>
+            <a class="text-primary font-semibold flex items-center gap-2 group" href="#">
+              <span className="group-hover:underline ">
+                Ver todo el catálogo
+              </span>
+              <span class="material-icons text-sm !hover:underline">arrow_forward</span>
+            </a>
+          </div>
+
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+          >
+            {FeatureList.map((props, idx) => (
+              <Feature key={idx} {...props} />
+            ))}
+          </motion.div>
         </div>
-        <a class="text-primary font-semibold flex items-center gap-2 hover:underline" href="#">
-                        Ver todo el catálogo <span class="material-icons text-sm">arrow_forward</span>
-        </a>
-      </div>
-       
-      <motion.div
-  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full"
-  variants={containerVariants}
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, margin: '-80px' }}
->
-  {FeatureList.map((props, idx) => (
-    <Feature key={idx} {...props} />
-  ))}
-</motion.div>
-        </div>
-    </section>
-   
-</>
+      </section>
+
+    </>
   );
 }

@@ -8,8 +8,8 @@ export default function Footer() {
   const { siteConfig } = useDocusaurusContext();
 
   return (
-    <footer className={clsx("!bg-[var(--ifm-color-primary-darker)] text-white py-10 px-6  border-t border-[var(--ifm-color-primary-darker)] ")}>
-      <div className={clsx("max-w-6xl mx-auto grid grid-cols-2 md:!grid-cols-4 gap-8")}>
+    <footer className={clsx("theme-layout-navbar   text-white px-4 !bg-[var(--ifm-color-primary-darker)] py-[2rem]")}>
+      <div className={clsx("container mx-auto grid grid-cols-2 md:!grid-cols-4 gap-8 ")}>
 
         {/* Logo + Texto */}
         <div className={clsx("flex flex-col gap-3 col-span-2 md:col-span-1")}>

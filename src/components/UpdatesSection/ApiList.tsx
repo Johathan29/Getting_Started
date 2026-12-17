@@ -98,7 +98,10 @@ export default function ApiList() {
         ))}
         <div className="relative">
          {isHome === false ? "" :
-          <Link to={'/respository'} className="w-full absoluted left-0 justify-start group text-primary font-semibold flex items-center gap-2 hover:underline mt-0 ">ver todos las actualizaciones <span className="material-icons text-sm group-hover:ease-in duration-300   ">arrow_forward</span></Link>
+          <Link to={'/respository'} className="w-full absoluted left-0 justify-start group text-primary font-semibold flex items-center gap-2 group mt-0 ">
+            <span className="group-hover:underline"> Ver todos los proyectos</span> 
+            <span className="material-icons text-sm group-hover:ease-in duration-300">arrow_forward</span>
+          </Link>
         }
         </div>
       </div>
