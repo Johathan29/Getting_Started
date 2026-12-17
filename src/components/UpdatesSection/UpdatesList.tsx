@@ -444,7 +444,10 @@ export default function UpdatesList() {
           </main>
         </div>
         {isHome === false ? "" :
-          <Link to={'/updates'} className="w-full absoluted rigth-0 justify-end group text-primary font-semibold flex items-center gap-2 hover:underline my-8 relative left-0">ver todos las actualizaciones <span className="material-icons text-sm group-hover:ease-in duration-300   ">arrow_forward</span></Link>
+          <Link to={'/updates'} className="w-full absoluted rigth-0 justify-end group text-primary font-semibold flex items-center gap-2 group my-8 relative left-0">
+            <span className="group-hover:underline">Ver todos las actualizaciones </span>
+            <span className="material-icons text-sm group-hover:ease-in duration-300   ">arrow_forward</span>
+          </Link>
         }
         {!isHome && hasMore && (
           <div className="flex justify-center mt-12">

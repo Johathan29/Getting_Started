@@ -7,7 +7,7 @@ import { fetchGitHubUpdates } from '../../utils/github'
 export default function UpdateDetailPage() {
   const location = useLocation()
   const slug = location.pathname.split('/').pop()
-  console.log(slug)
+  console.log('slug')
   const [update, setUpdate] = useState<any>(null)
   const [loading, setLoading] = useState(true)
 
