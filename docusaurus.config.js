@@ -158,6 +158,21 @@ const config = {
   
   
   themeConfig: {
+    algolia: {
+      appId: '9UYPHTHD27',
+      apiKey: '9bb1514bfaf36c52a4773e6e3fe5cc60',
+      indexName: 'MINISTERIO DE HACIENDA Y ECONOMÍA',
+      contextualSearch: true,
+      externalUrlRegex: 'external\\.com|domain\\.com',
+      replaceSearchResultPathname: {
+        from: '/docs/',
+        to: '/',
+      },
+      searchParameters: {},
+      searchPagePath: 'search',
+      insights: false,
+      // askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+    },
     image: 'img/docusaurus-social-card.jpg',
     colorMode: { respectPrefersColorScheme: true },
    navbar: {
