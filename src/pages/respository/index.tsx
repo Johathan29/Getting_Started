@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import Layout from '@theme/Layout'
 import { useLocation, useHistory } from '@docusaurus/router'
 import { motion } from 'framer-motion'
-import DocBreadcrumbs from '@theme/DocBreadcrumbs';
+import DocBreadcrumbs from '@theme/DocBreadcrumbs'
 import ApiList from '../../components/UpdatesSection/ApiList'
 import respositorioImg from '../../assets/img/images.jpeg'
 import { fetchGitHubRespository } from '../../utils/github'
 import UpdatesListSkeleton from '../../components/Skeleton/respository'
+
 const PAGE_SIZE = 5
 const GITHUB_API = 'https://api.github.com'
 
@@ -149,7 +150,6 @@ function daysAgo(dateString?: string) {
 
   if (diff < 30) {
     const weeks = Math.floor(diff / 7)
-
     return `Hace ${weeks} sem`
   }
 
@@ -181,6 +181,33 @@ function groupByDay(commits: GitHubCommit[]) {
     },
     {},
   )
+}
+
+/* ============================================
+   SEARCH NORMALIZATION
+============================================ */
+
+/**
+ * Normaliza un texto para realizar búsquedas
+ * sin distinguir:
+ *
+ * - Mayúsculas y minúsculas
+ * - Acentos
+ * - Espacios
+ *
+ * Ejemplos:
+ *
+ * "Configuración" -> "configuracion"
+ * "Mi Archivo.tsx" -> "miarchivo.tsx"
+ * "PÁGINA PRINCIPAL" -> "paginaprincipal"
+ */
+
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, '')
+    .toLowerCase()
 }
 
 /* ============================================
@@ -340,8 +367,15 @@ function CommitDetail({
     Record<string, boolean>
   >({})
 
+  /* ============================================
+     SEARCH STATE
+  ============================================ */
+
+  const [searchTitle, setSearchTitle] = useState('')
+
   useEffect(() => {
     setExpandedFiles({})
+    setSearchTitle('')
   }, [detail?.sha])
 
   function toggleFile(filename: string) {
@@ -350,6 +384,35 @@ function CommitDetail({
       [filename]: !(prev[filename] ?? true),
     }))
   }
+
+  /* ============================================
+     FILTER FILES
+  ============================================ */
+
+  const filteredFiles = useMemo(() => {
+    if (!detail?.files) return []
+
+    const normalizedSearch = normalizeSearchText(searchTitle)
+
+    if (!normalizedSearch) {
+      return detail.files
+    }
+
+    return detail.files.filter(file => {
+      const normalizedFilename = normalizeSearchText(
+        file.filename,
+      )
+
+      const normalizedPreviousFilename = normalizeSearchText(
+        file.previous_filename || '',
+      )
+
+      return (
+        normalizedFilename.includes(normalizedSearch) ||
+        normalizedPreviousFilename.includes(normalizedSearch)
+      )
+    })
+  }, [detail?.files, searchTitle])
 
   return (
     <main className="space-y-8 pb-12">
@@ -365,19 +428,21 @@ function CommitDetail({
           flex
           items-center
           gap-2
-          
+          curso-pointer
         "
       >
         <span className="material-icons text-sm transition-transform group-hover:-translate-x-1">
-          arrow_back
+          arrow_back_ios
         </span>
-<span className="group-hover:underline">
-        Volver</span>
+
+        <span className="group-hover:underline">
+          Volver
+        </span>
       </button>
 
       {loading && (
         <div className="py-20 text-center text-slate-500">
-          <UpdatesListSkeleton/>
+          <UpdatesListSkeleton />
         </div>
       )}
 
@@ -407,32 +472,67 @@ function CommitDetail({
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500">
-              <span>
-                Commit:
-                <strong className="ml-2 font-mono">
-                  {detail.sha.slice(0, 7)}
-                </strong>
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
+              <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500">
+                <span>
+                  Commit:
+                  <strong className="ml-2 font-mono">
+                    {detail.sha.slice(0, 7)}
+                  </strong>
+                </span>
 
-              <span>
-                Autor:
-                <strong className="ml-2">
-                  {detail.commit.author.name || 'Desconocido'}
-                </strong>
-              </span>
+                <span>
+                  Autor:
+                  <strong className="ml-2">
+                    {detail.commit.author.name || 'Desconocido'}
+                  </strong>
+                </span>
 
-              {detail.html_url && (
-                <a
-                  href={detail.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary font-semibold group"
+                {detail.html_url && (
+                  <a
+                    href={detail.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary font-semibold group relative"
+                  >
+                    <span className="group-hover:underline">
+                      Ver en GitHub
+                    </span>
+
+                    <span className="translate-[17px, -30px] absolute -right-4 transition duration-300 translate-x-0">
+                      ↗
+                    </span>
+                  </a>
+                )}
+              </div>
+
+              {/* SEARCH INPUT */}
+
+              <div className="flex items-center ralative">
+                <input
+                  type="search"
+                  name="search-title"
+                  id="search-title"
+                  className="!rounded-xl !border-2 !border-gray-100 !pr-[2.5rem]"
+                  placeholder="Search for Title"
+                  value={searchTitle}
+                  onChange={e => setSearchTitle(e.target.value)}
+                  aria-label="Buscar archivo por nombre o ruta"
+                />
+
+                <button
+                  type="button"
+                  className="rounded-full !p-[7px] !bg-[var(--ifm-color-primary-darker)] !hover:bg-[#004cba] h-[48px] w-[48px] !text-white absolute right-4"
+                  onClick={() => {
+                    document.getElementById('search-title')?.focus()
+                  }}
+                  aria-label="Buscar archivos"
                 >
-                  <span className='group-hover:underline'>Ver en GitHub</span> 
-                  <span className="hover:translate-x-4 transition duration-300 translate-x-0">↗</span>
-                </a>
-              )}
+                  <span className="material-symbols-outlined">
+                    search
+                  </span>
+                </button>
+              </div>
             </div>
 
             {detail.commit.message.includes('\n') && (
@@ -457,8 +557,7 @@ function CommitDetail({
               px-6
               py-6
               rounded-xl
-              bg-[#f0f8ff]
-              dark:bg-slate-800
+              section-add-delete
             "
           >
             <span className="text-green-600 font-semibold">
@@ -481,7 +580,23 @@ function CommitDetail({
           {/* FILES */}
 
           <section className="space-y-6">
-            {(detail.files || []).map(file => {
+            {/* SEARCH RESULTS */}
+
+            {normalizeSearchText(searchTitle) && (
+              <div
+                className="text-sm text-slate-500 dark:text-slate-300"
+                aria-live="polite"
+              >
+                {filteredFiles.length}{' '}
+                {filteredFiles.length === 1
+                  ? 'archivo encontrado'
+                  : 'archivos encontrados'}
+              </div>
+            )}
+
+            {/* FILTERED FILES */}
+
+            {filteredFiles.map(file => {
               const expanded =
                 expandedFiles[file.filename] ?? true
 
@@ -495,7 +610,6 @@ function CommitDetail({
                     rounded-xl
                     overflow-auto
                     max-h-[50rem]
-                    
                     shadow-sm
                   "
                 >
@@ -544,8 +658,12 @@ function CommitDetail({
                         -{file.deletions}
                       </span>
 
-                      <span className={expanded ? "material-icons text-slate-400 transition duration-300 rotate-0":"material-icons text-slate-400 transition duration-300 rotate-180"}
-                      
+                      <span
+                        className={
+                          expanded
+                            ? 'material-icons text-slate-400 transition duration-300 rotate-0'
+                            : 'material-icons text-slate-400 transition duration-300 rotate-180'
+                        }
                       >
                         expand_less
                       </span>
@@ -582,10 +700,19 @@ function CommitDetail({
               )
             })}
 
-            {(!detail.files || detail.files.length === 0) && (
-              <p className="text-center py-10 text-slate-500">
-                No se encontraron archivos modificados.
-              </p>
+            {/* EMPTY RESULTS */}
+
+            {filteredFiles.length === 0 && (
+              <div className="text-center py-10 text-slate-500">
+                {normalizeSearchText(searchTitle) ? (
+                  <>
+                    No se encontraron archivos que coincidan con{' '}
+                    <strong>"{searchTitle}"</strong>
+                  </>
+                ) : (
+                  'No se encontraron archivos modificados.'
+                )}
+              </div>
             )}
           </section>
         </>
@@ -868,7 +995,6 @@ export default function UpdatesPage() {
           : 'Repositorios'
       }
     >
-     
       {/* REPOSITORY SELECTOR */}
 
       {!currentRepository && (
@@ -893,7 +1019,6 @@ export default function UpdatesPage() {
 
       {currentRepository && (
         <div className="relative container mx-auto px-6 py-7">
-
           {/* DETAIL */}
 
           {selectedCommit ? (
@@ -962,7 +1087,7 @@ export default function UpdatesPage() {
 
                 {loadingCommits && (
                   <div className="py-16 text-center text-slate-500">
-                   <UpdatesListSkeleton/>
+                    <UpdatesListSkeleton />
                   </div>
                 )}
 

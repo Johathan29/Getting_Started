@@ -339,7 +339,9 @@ textarea {
 input::placeholder,
 textarea::placeholder {
   opacity: 1;
-  color: #9ca3af
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 [role=button],
@@ -360,7 +362,7 @@ object,
 svg,
 video {
   display: block;
-  vertical-align: middle
+  vertical-align: middle;
 }
 
 img,
@@ -1790,7 +1792,10 @@ main {
     background-color: white;
   }
 .text-title{
-  color: #0e3866;
+  color: #1b52ab;
+}
+.section-add-delete{
+background-color: #ddedff;
 }
   --ifm-color-primary: #3f82cf;
   --ifm-color-primary-dark: #003169;
@@ -1860,11 +1865,21 @@ h1 {
     --tw-bg-opacity: 1;
     background-color: rgb(#030712 / var(--tw-bg-opacity, 1));
   }
+  h4.font-bold.text-secondary.dark\:text-white.group-hover\:text-primary.transition-colors.break-words {
+    color: #4f5966;
+}
+
+button.bg-white.dark\:bg-slate-800.p-5.rounded-xl.relative.group.shadow-sm.hover\:shadow-lg.w-full.flex.gap-4.transition-shadow.border.border-transparent.hover\:border-slate-200.dark\:hover\:border-slate-700.text-left:hover h4.font-bold.text-secondary.dark\:text-white.group-hover\:text-primary.transition-colors.break-words {
+  color: rgb(227 29 45 / var(--tw-text-opacity, 1));
+}
+
 
   .text-secondary {
     color: white;
   }
-
+  .section-add-delete{
+    background-color: #101828;
+  }
   .bgwhite {
     background-color: #475569c5;
   }
@@ -2377,6 +2392,9 @@ html[data-theme="dark"]
 .text-title{
   color: #080809;
 }
+.section-add-delete{
+  background-color: #080809;
+}
 .admonition-info {
   background: #0c4a6e;
 }
@@ -2417,4 +2435,43 @@ button.px-6.py-3.rounded-lg.bg-primary.text-white.group:hover .material-icons {
 button span.material-icons {
   transition: 0.5s;
   transform: translateX(0px);
+}
+[data-theme='light'] .DocSearch {
+  /* --docsearch-primary-color: var(--ifm-color-primary); */
+  /* --docsearch-text-color: var(--ifm-font-color-base); */
+  --docsearch-muted-color: var(--ifm-color-secondary-darkest);
+  --docsearch-container-background: rgba(94, 100, 112, 0.7);
+  /* Modal */
+  --docsearch-modal-background: var(--ifm-color-secondary-lighter);
+  /* Search box */
+  --docsearch-searchbox-background: var(--ifm-color-secondary);
+  --docsearch-searchbox-focus-background: var(--ifm-color-white);
+  /* Hit */
+  --docsearch-hit-color: var(--ifm-font-color-base);
+  --docsearch-hit-active-color: var(--ifm-color-white);
+  --docsearch-hit-background: var(--ifm-color-white);
+  /* Footer */
+  --docsearch-footer-background: var(--ifm-color-white);
+}
+
+[data-theme='dark'] .DocSearch {
+  --docsearch-text-color: var(--ifm-font-color-base);
+  --docsearch-muted-color: var(--ifm-color-secondary-darkest);
+  --docsearch-container-background: rgba(47, 55, 69, 0.7);
+  /* Modal */
+  --docsearch-modal-background: var(--ifm-background-color);
+  /* Search box */
+  --docsearch-searchbox-background: var(--ifm-background-color);
+  --docsearch-searchbox-focus-background: var(--ifm-color-black);
+  /* Hit */
+  --docsearch-hit-color: var(--ifm-font-color-base);
+  --docsearch-hit-active-color: var(--ifm-color-white);
+  --docsearch-hit-background: var(--ifm-color-emphasis-100);
+  /* Footer */
+  --docsearch-footer-background: var(--ifm-background-surface-color);
+  --docsearch-key-gradient: linear-gradient(
+    -26.5deg,
+    var(--ifm-color-emphasis-200) 0%,
+    var(--ifm-color-emphasis-100) 100%
+  );
 }
